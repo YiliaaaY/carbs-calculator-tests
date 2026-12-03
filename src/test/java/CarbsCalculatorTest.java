@@ -148,22 +148,22 @@ class CarbsCalculatorTest {
     }
 
     private void selectActivity(SafariDriver browser, String level) {
-    WebElement dropdown = new WebDriverWait(browser, Duration.ofSeconds(10))
+        WebElement dropdown = new WebDriverWait(browser, Duration.ofSeconds(10))
             .until(ExpectedConditions.elementToBeClickable(By.name("cactivity")));
-    new Select(dropdown).selectByValue(activityFactor(level));
-}
-
-private String activityFactor(String level) {
-    switch (level.toLowerCase()) {
-        case "sedentary": return "1.2";
-        case "light": return "1.375";
-        case "moderate": return "1.465";
-        case "active": return "1.55";
-        case "very active": return "1.725";
-        case "extreme active": return "1.9";
-        default: throw new IllegalArgumentException("Unknown activity level: " + level);
+        new Select(dropdown).selectByValue(activityFactor(level));
     }
-}
+
+    private String activityFactor(String level) {
+        switch (level.toLowerCase()) {
+            case "sedentary": return "1.2";
+            case "light": return "1.375";
+            case "moderate": return "1.465";
+            case "active": return "1.55";
+            case "very active": return "1.725";
+            case "extreme active": return "1.9";
+            default: throw new IllegalArgumentException("Unknown activity level: " + level);
+        }
+    }
 
     //#endregion
 }
